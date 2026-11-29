@@ -16,3 +16,15 @@ console.log(age);
 
 // Bob
 // 11
+
+
+// ===== DEFAULT VALUE ====
+const person2 = {
+    name: "jack",
+    age: 111,
+    email: "jackTheBowl@mail"
+}
+const {name2: n,age2: u,email: e = 'default@mail'} = person2;
+console.log(e);
+// jackTheBowl@mail
+
