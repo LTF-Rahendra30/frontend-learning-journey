@@ -43,3 +43,17 @@ console.log(values3);
 jack
 { age: 111, email: 'jackTheBowl@mail' } 
  */
+
+// ===== GET FIELD IN THE OBJECT AFTER SEND AS PARAMS FOR THE FUNCTION ========
+const person4 = {
+    id: 123,
+    name: "jack",
+    age: 111,
+    email: "jackTheBowl@mail"
+}
+
+
+function getIdPerson({ id }){
+    return id;
+}
+console.log(getIdPerson(person4)); // 123
