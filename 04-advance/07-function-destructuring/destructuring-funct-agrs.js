@@ -24,8 +24,8 @@ const person1 = {
 
 
 // ======== Nested Destructuring right here ========
-function makePerson( {name,age, grade: {math,science,art} } ){
-    return `Helo, my name ${name}, my age ${age}, btw my Math score is: ${math}`
+function makePerson( {name,age, hobby: [sleeping,running,talking] ,grade: {math,science,art} } ){
+    return `Helo, my name ${name}, my age ${age}, btw my Math score is: ${math}, and I very often ${talking}`
 }
 console.log(makePerson(person1));
-// Helo, my name Boby, my age 11 w my Math score is: 90
+// Helo, my name Boby, my age 11, btw my Math score is: 90, and I so often talking with random guy
