@@ -14,3 +14,13 @@ console.log(multiplication);
 /* 
 40
 300 */
+
+
+// ---- MORE COMPLEX ----
+function calculation(a,b){
+    return [a + b, a - b, a * b, a / b];
+}
+
+const [addition2, subtraction, multiplication2, devison] = calculation(10, 2)
+console.log(addition2);
+console.log(subtraction);
