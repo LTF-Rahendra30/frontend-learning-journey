@@ -23,3 +23,16 @@ function calculation(...number){
 }
 console.log(calculation(1,2,3,4,5,6,7,8,9,10));
 // 55
+
+
+
+// ====== ARRAY DESTRUCTURING ======
+const peapole = ['Andrew','jack','Bob','Marley'];
+const [ketua,wakil,...anggota] = peapole;
+// Ketua = Andrew
+// Wakil = jack
+// Anggota = 'Bob','Marley'
+
+
+
+
