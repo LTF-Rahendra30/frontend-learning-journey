@@ -35,4 +35,9 @@ const [ketua,wakil,...anggota] = peapole;
 
 
 
+// ====== FILTERING ======
+function filterBy(type,...values){
+    return values.filter(v => typeof v === type);
+}
 
+console.log(filterBy('number',1,2,'Bob', false,undefined));
