@@ -146,7 +146,15 @@ function getPersonData(url,success,error){
 
 // Call function
 getPersonData('persons.json', results => {
-  console.log(results);
+  const persons = JSON.parse(results);
+  persons.forEach(person => {
+    console.log(person.fullName);
+    /* Budi Santoso
+    Siti Aminah
+    Andi Pratama
+    Dewi Lestari
+    Rizky Fauzan*/
+  });
 }, () => {
 
 });
