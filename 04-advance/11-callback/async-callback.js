@@ -145,16 +145,41 @@ function getPersonData(url,success,error){
 // function error(){}
 
 // Call function
-getPersonData('persons.json', results => {
-  const persons = JSON.parse(results);
-  persons.forEach(person => {
-    console.log(person.fullName);
-    /* Budi Santoso
-    Siti Aminah
-    Andi Pratama
-    Dewi Lestari
-    Rizky Fauzan*/
-  });
-}, () => {
 
-});
+// getPersonData('persons.json', results => {
+  //   const persons = JSON.parse(results);
+//   persons.forEach(person => {
+  //     console.log(person.fullName);
+  //     /* Budi Santoso
+  //     Siti Aminah
+  //     Andi Pratama
+  //     Dewi Lestari
+  //     Rizky Fauzan*/
+  //   });
+  // }, () => {
+    
+    // });
+    // console.log('End');
+    
+    
+    
+// ====== try AJAX with JQuery ======
+console.log('Start');
+$.ajax({
+  url: 'persons.json',
+  success: (person) => {
+    person.forEach(person => {
+        console.log(person.fullName);
+        // Budi Santoso
+  //     Siti Aminah
+  //     Andi Pratama
+  //     Dewi Lestari
+  //     Rizky Fauzan*/
+    // [{…}, {…}, {…}, {…}, {…}]
+    })
+  },
+  error: () => {
+
+  }
+})
+console.log('End');
