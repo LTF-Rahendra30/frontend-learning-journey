@@ -102,3 +102,20 @@ const persons = [
     joinedDate: "2024-02-01"
   }
 ];
+
+
+
+// ------ Show Only name of persons ------- 
+console.log('Start');
+
+persons.forEach(person => {
+
+    // Simulation wait for get data
+    for(let i = 0; i < 10000000; i++){
+        let date = new Date();
+
+    }
+    console.log(person.fullName)
+
+});
+console.log('End');
