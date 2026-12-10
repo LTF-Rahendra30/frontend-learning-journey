@@ -106,16 +106,47 @@ const persons = [
 
 
 // ------ Show Only name of persons ------- 
-console.log('Start');
+// console.log('Start');
 
-persons.forEach(person => {
+// persons.forEach(person => {
 
-    // Simulation wait for get data
-    for(let i = 0; i < 10000000; i++){
-        let date = new Date();
+//     // Simulation wait for get data
+//     for(let i = 0; i < 10000000; i++){
+//         let date = new Date();
 
+//     }
+//     console.log(person.fullName)
+
+// });
+// console.log('End');
+
+//  ------ Asynchronus Callback and JSON With AJAX -----
+
+function getPersonData(url,success,error){
+  let xhr = new XMLHttpRequest();
+
+  xhr.onreadystatechange = function(){
+    if( xhr.readyState === 4){
+      if(xhr.status === 200){
+        success(xhr.response);
+      } else if (xhr.status === 404){
+        error();
+      }
     }
-    console.log(person.fullName)
+  }
+
+  // Run
+  xhr.open('get',url);
+  xhr.send();
+}
+
+
+// function success(){}
+// function error(){}
+
+// Call function
+getPersonData('persons.json', results => {
+  console.log(results);
+}, () => {
 
 });
-console.log('End');
