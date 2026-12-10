@@ -1,13 +1,14 @@
 // ==== Synchronus CALLBACK =======
 
-function hello(name){
-    console.log(`Helo ${name}`);
+// function hello(name){
+//     console.log(`Helo ${name}`);
     
-}
+// }
 
 function showMsg(callback){
     const name = 'Bob';
     callback(name);
 }
 
-showMsg(hello)
+showMsg(name => console.log(`Helo ${name}`)
+) // Helo Bob
