@@ -3,3 +3,7 @@ node_modules/
 *.log
 .env
 .vscode/settings.json
+.env.local
+.env.*.local
+*.pem
+*.key
