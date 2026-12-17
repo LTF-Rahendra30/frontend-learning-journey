@@ -13,7 +13,7 @@ $.ajax({
                                 <h6 class="card-subtitle mb-2 text-muted">${m.Year}</h6>
                                 <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
                                     cards content.</p>
-                                <a href="#" class="btn-solid theme-primary">Show Details</a>
+                                <a href="#" class="btn-solid theme-primary" data-toggle="modal" data-target="#movieDetailModal">Show Details</a>
                             </div>
                         </section>
                     </div>`;
