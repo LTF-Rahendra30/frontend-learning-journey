@@ -48,12 +48,14 @@ const promise2 = new Promise((resolve,reject) => {
 });
 
 console.log('Start');
-console.log(promise2.then(() => console.log(promise2)));
-// promise2
-//     // If successed
-//     .then(response => console.log('OK ' + response)
-//     )
-//     // If Filed
-//     .catch(response => console.log('Gagal ' + response)
-//     )
+// console.log(promise2.then(() => console.log(promise2)));
+promise2
+    .finally(() => console.log('Selesai menunggu')
+    )
+    // If successed
+    .then(response => console.log('OK ' + response)
+    )
+    // If Filed
+    .catch(response => console.log('Gagal ' + response)
+    )
 console.log('End');
