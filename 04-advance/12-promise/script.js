@@ -1,0 +1,25 @@
+
+// ----- FETCH -------
+fetch('https://www.omdbapi.com?apikey=dca61bcc&s=dilan')
+    .then(response => response.json())
+    .then(response => console.log(response))
+
+// ==== Promise =====
+// Object yg merepresentasikan keberhasilan / kegagalan proses asynchronus dimasa yg akan datang
+// janji (terpenuhi / gagal terpenuhi)
+// State (fulfiled / rejected / pending)
+
+// ==== callback ====
+/* 
+1. resolve() => Ketika terpenuhi, ada aksi ada then() 
+2. reject() => ketika gagal terpenuhi, ada aksi catch()
+3. finally() => Saat pending
+
+*/
+
+// ==== Simple Promise ====
+let ditepati = true;
+const promise1 = new Promise((resolve,reject) => {
+    if(ditepati) resolve('Janji ditepati');
+    else reject('Tidak ditepati');
+})
