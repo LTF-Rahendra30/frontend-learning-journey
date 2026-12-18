@@ -18,17 +18,42 @@
 */
 
 // ==== Simple Promise ====
-let ditepati = false;
+let ditepati = true;
 const promise1 = new Promise((resolve,reject) => {
-    if(ditepati === true) resolve('Janji ditepati');
+    if(ditepati) resolve('Janji ditepati');
     else reject('Tidak ditepati');
 });
 
 // --- Specificly get response ---
-promise1
-    // If successed
-    .then(response => console.log('OK' + response)
-    )
-    // If Filed
-    .catch(response => console.log('Gagal' + response)
-    )
+// promise1
+//     // If successed
+//     .then(response => console.log('OK' + response)
+//     )
+//     // If Filed
+//     .catch(response => console.log('Gagal' + response)
+//     )
+
+// ---- Example 2 ----
+let ditepati2 = true;
+const promise2 = new Promise((resolve,reject) => {
+    if(ditepati2){
+        setTimeout(() => {
+            resolve('Ditepati setelah beberapa waktu')
+        },1000);
+    } else{
+        setTimeout(() => {
+            reject('Tidak ditepati setelah beberapa waktu')
+        },1000);
+    }
+});
+
+console.log('Start');
+console.log(promise2.then(() => console.log(promise2)));
+// promise2
+//     // If successed
+//     .then(response => console.log('OK ' + response)
+//     )
+//     // If Filed
+//     .catch(response => console.log('Gagal ' + response)
+//     )
+console.log('End');
