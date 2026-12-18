@@ -19,9 +19,22 @@ const cuaca = new Promise((resolve) => {
     }, 1000);
 });
 
-film.then((response) => console.log(response))
-cuaca.then((response) => console.log(response))
+// film.then((response) => console.log(response))
+// cuaca.then((response) => console.log(response))
 /* 
 [ { kota: 'Jogja', temp: 33, kondisi: 'Cerah' } ] // First
 [ { title: 'Dilan', actors: [ 'X', 'Y', 'Z' ] } ] Second
    */
+
+// ==== Promise All ====
+Promise.all([film,cuaca])
+    .then((response) => {
+        const [film,cuaca] = response;
+        console.log(film);
+        console.log(cuaca);
+        
+        /* 
+        [ { title: 'Dilan', actors: [ 'X', 'Y', 'Z' ] } ]
+        [ { kota: 'Jogja', temp: 33, kondisi: 'Cerah' } ]
+        */
+    })
