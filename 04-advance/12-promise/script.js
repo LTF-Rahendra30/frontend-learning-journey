@@ -1,8 +1,8 @@
 
 // ----- FETCH -------
-fetch('https://www.omdbapi.com?apikey=dca61bcc&s=dilan')
+/* fetch('https://www.omdbapi.com?apikey=dca61bcc&s=dilan')
     .then(response => response.json())
-    .then(response => console.log(response))
+    .then(response => console.log(response)) */
 
 // ==== Promise =====
 // Object yg merepresentasikan keberhasilan / kegagalan proses asynchronus dimasa yg akan datang
@@ -18,8 +18,17 @@ fetch('https://www.omdbapi.com?apikey=dca61bcc&s=dilan')
 */
 
 // ==== Simple Promise ====
-let ditepati = true;
+let ditepati = false;
 const promise1 = new Promise((resolve,reject) => {
-    if(ditepati) resolve('Janji ditepati');
+    if(ditepati === true) resolve('Janji ditepati');
     else reject('Tidak ditepati');
-})
+});
+
+// --- Specificly get response ---
+promise1
+    // If successed
+    .then(response => console.log('OK' + response)
+    )
+    // If Filed
+    .catch(response => console.log('Gagal' + response)
+    )
