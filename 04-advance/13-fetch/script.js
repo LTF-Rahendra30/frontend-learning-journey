@@ -1,42 +1,59 @@
-// ===== HENDLE INPUT SEARCH ======
-$('.search-btn').on('click', function() {
+// // ===== HENDLE INPUT SEARCH ======
+// $('.search-btn').on('click', function() {
 
-    // ===== AJAX Request with JQuery ======
-    $.ajax({
-        url: 'https://www.omdbapi.com?apikey=dca61bcc&s=' + $('.input-keyword').val(),
-        success: results => {
-            const movies = results.Search;
+//     // ===== AJAX Request with JQuery ======
+//     $.ajax({
+//         url: 'https://www.omdbapi.com?apikey=dca61bcc&s=' + $('.input-keyword').val(),
+//         success: results => {
+//             const movies = results.Search;
+//             let cards = '';
+//             movies.forEach(m => {
+//                 cards += showCards(m);
+//             });
+//             $('.movie-container').html(cards);
+    
+//             // ========== Hendle show detail click ==========
+//             $('.modal-detail-btn').on('click', function() {
+//                 $.ajax({
+//                     url: 'https://www.omdbapi.com?apikey=dca61bcc&i=' + $(this).data('imdbid'),
+//                     success: m => {
+//                         const movieDetails = showMoviesDetail(m);
+    
+//                         $('.modal-body').html(movieDetails);
+//                     },
+    
+//                     error: (e) => {
+//                         console.log(e.responseText);
+            
+//                     }
+    
+//                 })
+//             });
+//         },
+//         error: (e) => {
+//             console.log(e.responseText);
+            
+//         }
+//     })
+// })
+
+// ======== FETCH VERSION =======
+const searchBtn = document.querySelector('.search-btn');
+searchBtn.addEventListener('click', function(){
+    // ---- Get Search input value ----
+    const inputValue = document.querySelector('.input-keyword');
+
+    fetch('https://www.omdbapi.com?apikey=dca61bcc&s=' + inputValue.value)
+        .then(response => response.json())
+        .then(response => {
+            const movies = response.Search;
             let cards = '';
-            movies.forEach(m => {
-                cards += showCards(m);
-            });
-            $('.movie-container').html(cards);
-    
-            // ========== Hendle show detail click ==========
-            $('.modal-detail-btn').on('click', function() {
-                $.ajax({
-                    url: 'https://www.omdbapi.com?apikey=dca61bcc&i=' + $(this).data('imdbid'),
-                    success: m => {
-                        const movieDetails = showMoviesDetail(m);
-    
-                        $('.modal-body').html(movieDetails);
-                    },
-    
-                    error: (e) => {
-                        console.log(e.responseText);
-            
-                    }
-    
-                })
-            });
-        },
-        error: (e) => {
-            console.log(e.responseText);
-            
-        }
-    })
-})
+            movies.forEach(m => cards += showCards(m));
 
+            const movieContainer = document.querySelector('.movie-container');
+            movieContainer.innerHTML = cards;
+        })
+})
 
 
 
