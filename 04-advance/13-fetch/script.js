@@ -58,7 +58,18 @@ searchBtn.addEventListener('click', function(){
             modalDetailsBtn.forEach(btn => {
                 btn.addEventListener('click', function() {
                     const imdbId = this.dataset.imdbid;
-                    console.log(imdbId);
+                    
+                    // ----  Get Movie Details through fetch ----
+                    fetch('https://www.omdbapi.com?apikey=dca61bcc&i=' + imdbId)
+                        .then(response => response.json())
+                        .then(movie => {
+                            const movieDetail = showMoviesDetail(movie);
+
+                            // ---- Add to  html ----
+                            const modalBody = document.querySelector('.modal-body');
+                            modalBody.innerHTML = movieDetail;
+
+                        })
                     
                 });
             });
