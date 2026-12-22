@@ -52,8 +52,18 @@ searchBtn.addEventListener('click', function(){
 
             const movieContainer = document.querySelector('.movie-container');
             movieContainer.innerHTML = cards;
-        })
-})
+
+            // ----- Hendle show detail click  -----
+            const modalDetailsBtn = document.querySelectorAll('.modal-detail-btn');
+            modalDetailsBtn.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const imdbId = this.dataset.imdbid;
+                    console.log(imdbId);
+                    
+                });
+            });
+        });
+});
 
 
 
